@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steve</title>
+<meta name="description" content="Steve is a job-application assistant that runs on your own computer. Invite only.">
+<style>
+  :root { --bg: #f5f6f8; --panel: #ffffff; --ink: #1b1f27; --muted: #5b6577; --line: #e2e5eb; --accent: #2f5fe0; --accent-ink: #ffffff;
+          --ok: #17794a; --ok-bg: #e4f5ec; --bad: #b3261e; --bad-bg: #fde8e6; --soft: #eef2fd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12141a; --panel: #1b1e26; --ink: #e8eaf0; --muted: #98a1b3; --line: #2c313c; --accent: #7c9cf5; --accent-ink: #0d1220;
+            --ok: #6fd3a0; --ok-bg: #173326; --bad: #f2928b; --bad-bg: #3d1b19; --soft: #232a3d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.5px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .grid .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .grid .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ul { padding-left: 20px; margin: 8px 0; } li { margin: 6px 0; }
+  textarea { width: 100%; min-height: 84px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
+             font: 14px/1.4 Consolas, "Cascadia Mono", monospace; resize: vertical; }
+  button, a.btn { display: inline-block; border: 0; border-radius: 8px; padding: 11px 18px; background: var(--accent); color: var(--accent-ink);
+                  font: 600 15px "Segoe UI", system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+  button.quiet { background: var(--soft); color: var(--ink); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; }
+  .msg.bad { background: var(--bad-bg); color: var(--bad); } .msg.ok { background: var(--ok-bg); color: var(--ok); }
+  .muted { color: var(--muted); } .small { font-size: 14px; }
+  ol { padding-left: 22px; } ol li { margin: 8px 0; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Steve</h1>
+  <p class="lead">A job-application assistant that runs on your own computer. It finds jobs that fit what you ask for, ranks them, and fills in the applications while you watch. Invite only.</p>
+
+  <div class="grid">
+    <div class="card"><h3>Finds and ranks</h3><p>Searches job boards and company careers sites, then orders what it finds by how well it fits you, with the reasons.</p></div>
+    <div class="card"><h3>Fills in the forms</h3><p>Opens each application in a browser window you can see, attaches your resume and fills in what it knows.</p></div>
+    <div class="card"><h3>Learns your answers</h3><p>Asks you about anything it doesn't know, once, and remembers it for the next form that asks.</p></div>
+  </div>
+
+  <h2>Have a signup code?</h2>
+  <div class="card">
+    <textarea id="code" placeholder="Paste your code here: STEVE1.…" spellcheck="false" autocomplete="off"></textarea>
+    <div class="row"><button id="check">Check my code</button><span class="muted small">Checked in your browser. Nothing is sent anywhere.</span></div>
+    <div id="msg" class="msg" hidden></div>
+    <div id="get" hidden>
+      <div class="row"><a class="btn" id="download" href="#">Download Steve</a><span class="muted small" id="ver"></span></div>
+      <ol>
+        <li>Unzip the download anywhere, for example your Documents folder.</li>
+        <li>Open the folder and double-click <b>Steve.exe</b>. Windows may say it protected your PC, because the app isn't signed: choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Steve opens in your browser and asks for your code. Paste the same one. <button class="quiet" id="copy">Copy my code</button></li>
+        <li>Add your resume. Steve reads it and sets most things up for you.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>What you should know first</h2>
+  <div class="card">
+    <ul>
+      <li><b>It runs on your computer, not ours.</b> Your resume, answers and sign-ins stay in a folder next to the app. We never receive them.</li>
+      <li><b>You stay in charge.</b> Steve stops for your review before sending an application unless you switch that off.</li>
+      <li><b>It won't pretend to be you where a site asks for a person.</b> Passwords, CAPTCHAs, "checking you're human" pages and codes emailed to you are yours to do. Steve waits.</li>
+      <li><b>If an employer asks whether you used AI or automation, answer truthfully.</b></li>
+      <li><b>It is early.</b> It works on Greenhouse, Lever and Ashby application forms. Expect to help it on your first few applications.</li>
+      <li><b>You need</b> Windows 10 or 11, and Chrome or Edge.</li>
+    </ul>
+  </div>
+
+  <footer>Steve is a personal project shared with friends. It isn't affiliated with any job board or employer.</footer>
+</main>
+<script>
+const PUBLIC_KEY = "5fa140b99c5881c90e2c151fb25ccbce151b3462a9793321bc272450f3e8b622";
+const $ = id => document.getElementById(id);
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+const hex = s => Uint8Array.from(s.match(/../g).map(b => parseInt(b, 16)));
+let status = {};
+fetch('status.json?t=' + Date.now()).then(r => r.json()).then(s => { status = s || {}; }).catch(() => {});
+
+async function readCode(code) {
+  const parts = code.replace(/\s+/g, '').split('.');
+  if (parts.length !== 3 || parts[0] !== 'STEVE1') return { why: "That code isn't valid. Check you copied all of it." };
+  let note, sig;
+  try { note = unb64(parts[1]); sig = unb64(parts[2]); } catch (e) { return { why: "That code isn't valid. Check you copied all of it." }; }
+  let good = null;
+  try {
+    const key = await crypto.subtle.importKey('raw', hex(PUBLIC_KEY), { name: 'Ed25519' }, false, ['verify']);
+    good = await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, note);
+  } catch (e) { good = null; }          // this browser can't check signatures: the app itself will
+  if (good === false) return { why: "That code isn't valid. Check you copied all of it." };
+  const [serial, label, expires] = new TextDecoder().decode(note).split('|');
+  if ((status.revoked || []).includes(+serial)) return { why: 'That code has been switched off.' };
+  if (expires && new Date().toISOString().slice(0, 10) > expires) return { why: `That code expired on ${expires}.` };
+  return { label, checked: good === true };
+}
+$('check').onclick = async () => {
+  const code = $('code').value, r = await readCode(code), msg = $('msg');
+  msg.hidden = false;
+  if (r.why) { msg.className = 'msg bad'; msg.textContent = r.why; $('get').hidden = true; return; }
+  msg.className = 'msg ok';
+  msg.textContent = r.checked ? `Welcome${r.label ? ', ' + r.label : ''}. Your code is good.`
+    : "Your browser couldn't check the code here, but Steve will when you start it.";
+  $('download').href = status.download || '#';
+  $('ver').textContent = status.version ? 'Version ' + status.version + (status.size ? ' · ' + status.size : '') : '';
+  $('get').hidden = false;
+};
+$('copy').onclick = async () => { await navigator.clipboard.writeText($('code').value.replace(/\s+/g, '')); $('copy').textContent = 'Copied'; };
+const fromLink = decodeURIComponent((location.hash.match(/code=([^&]+)/) || [])[1] || '');
+if (fromLink) { $('code').value = fromLink; setTimeout(() => $('check').click(), 400); }
+</script>
+</body>
+</html>
