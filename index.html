@@ -5,80 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steve</title>
 <meta name="description" content="Steve is a job-application assistant that runs on your own computer. Invite only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #f5f6f8; --panel: #ffffff; --ink: #1b1f27; --muted: #5b6577; --line: #e2e5eb; --accent: #2f5fe0; --accent-ink: #ffffff;
-          --ok: #17794a; --ok-bg: #e4f5ec; --bad: #b3261e; --bad-bg: #fde8e6; --soft: #eef2fd; }
+  :root { color-scheme: light dark;
+    --bg: #F7F5F0; --panel: #FFFFFF; --ink: #17211C; --muted: #5E6A64; --line: #E6E2D9; --soft: #EFECE4;
+    --accent: #0F6B4F; --accent-ink: #FFFFFF; --accent-soft: #E2F0EA; --bad: #B3261E; --bad-bg: #FBE6E3; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #12141a; --panel: #1b1e26; --ink: #e8eaf0; --muted: #98a1b3; --line: #2c313c; --accent: #7c9cf5; --accent-ink: #0d1220;
-            --ok: #6fd3a0; --ok-bg: #173326; --bad: #f2928b; --bad-bg: #3d1b19; --soft: #232a3d; }
+    :root { --bg: #111513; --panel: #191E1B; --ink: #ECF0ED; --muted: #9BA6A0; --line: #2A312D; --soft: #212723;
+      --accent: #4CC39A; --accent-ink: #06241A; --accent-soft: #17362C; --bad: #F2928B; --bad-bg: #3D1B19; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.5px; }
-  h2 { font-size: 20px; margin: 40px 0 12px; }
-  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-  .grid .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .grid .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  ul { padding-left: 20px; margin: 8px 0; } li { margin: 6px 0; }
-  textarea { width: 100%; min-height: 84px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
-             font: 14px/1.4 Consolas, "Cascadia Mono", monospace; resize: vertical; }
-  button, a.btn { display: inline-block; border: 0; border-radius: 8px; padding: 11px 18px; background: var(--accent); color: var(--accent-ink);
-                  font: 600 15px "Segoe UI", system-ui, sans-serif; cursor: pointer; text-decoration: none; }
-  button.quiet { background: var(--soft); color: var(--ink); }
-  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; }
-  .msg.bad { background: var(--bad-bg); color: var(--bad); } .msg.ok { background: var(--ok-bg); color: var(--ok); }
-  .muted { color: var(--muted); } .small { font-size: 14px; }
-  ol { padding-left: 22px; } ol li { margin: 8px 0; }
-  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; overflow-wrap: anywhere; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Figtree, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
   [hidden] { display: none !important; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center;
+    font-weight: 700; font-size: 17px; flex: none; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 18px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-family: inherit; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.sm { min-height: 34px; padding: 0 13px; font-size: 14px; border-radius: 8px; }
+  .chip { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13.5px; font-weight: 500; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  .muted { color: var(--muted); }
+  .ic { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  nav.top .links { display: flex; gap: 26px; align-items: center; color: var(--muted); font-weight: 500; font-size: 15px; }
+  nav.top .links a:hover { color: var(--ink); }
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 52px; align-items: center; padding: 48px 0 60px; }
+  .hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.04; letter-spacing: -.025em; font-weight: 700; margin: 16px 0 18px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .lead { font-size: 18px; color: var(--muted); max-width: 30em; }
+  .code { display: flex; gap: 8px; margin: 28px 0 12px; padding: 8px; max-width: 460px; }
+  .code input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 10px; outline: none; font: inherit; color: inherit; font-size: 15px; }
+  .code:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .ticks { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px; }
+  .ticks span { display: inline-flex; align-items: center; gap: 5px; }
+  .ticks .ic { color: var(--accent); }
+  .msg { margin: 0 0 12px; padding: 10px 13px; border-radius: 10px; font-size: 15px; max-width: 460px; }
+  .msg.bad { background: var(--bad-bg); color: var(--bad); } .msg.ok { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+  .shot { overflow: hidden; box-shadow: 0 24px 60px -30px rgba(23, 33, 28, .35); }
+  .shot .bar { display: flex; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .shot .in { padding: 18px; display: grid; gap: 12px; background: var(--bg); }
+  .says { display: flex; gap: 14px; align-items: flex-start; background: var(--accent-soft); border-radius: 14px; padding: 14px 16px; font-size: 15px; }
+  .says b { font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border: 0; }
+  .row .t { flex: 1; min-width: 0; }
+  .row .t b { display: block; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .t span { font-size: 13px; color: var(--muted); }
+  .logo { width: 38px; height: 38px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; font-weight: 700; color: var(--muted); flex: none; }
+  .ring { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); }
+  .ring b { width: 32px; height: 32px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-size: 12.5px; font-weight: 700; }
+
+  .get { padding: 26px 28px; margin: 0 0 56px; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .get h2 { font-size: 22px; letter-spacing: -.01em; }
+  .get .dl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 16px 0 6px; }
+  .get ol { padding-left: 22px; margin: 14px 0 0; color: var(--muted); } .get ol li { margin: 8px 0; } .get ol b { color: var(--ink); }
+
+  .sec { padding: 60px 0; border-top: 1px solid var(--line); }
+  .sec h2 { font-size: 30px; letter-spacing: -.02em; line-height: 1.15; font-weight: 700; }
+  .sec .sub { color: var(--muted); font-size: 17px; margin-top: 8px; max-width: 34em; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .step { padding: 22px; }
+  .step .n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; margin-bottom: 14px; }
+  .step h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 15px; }
+  .two { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+  .wont div { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .wont div:first-child { padding-top: 0; } .wont div:last-child { border: 0; }
+  .wont .ic { width: 22px; height: 22px; color: var(--accent); margin-top: 2px; stroke-width: 1.8; }
+  .wont b { font-weight: 600; display: block; }
+  .wont span { color: var(--muted); font-size: 15px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1.2; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq p { color: var(--muted); margin-top: 8px; max-width: 42em; }
+  footer { padding: 28px 0 48px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    .hero, .two { grid-template-columns: 1fr; }
+    .hero { gap: 36px; padding: 28px 0 44px; }
+    .steps { grid-template-columns: 1fr; }
+    nav.top .links a:not(.btn) { display: none; }
+    .sec { padding: 44px 0; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Steve</h1>
-  <p class="lead">A job-application assistant that runs on your own computer. It finds jobs that fit what you ask for, ranks them, and fills in the applications while you watch. Invite only.</p>
+<div class="wrap">
+  <nav class="top">
+    <div class="brand"><span class="mark">S</span>Steve</div>
+    <div class="links"><a href="#how">How it works</a><a href="#wont">What I won't do</a><a href="#faq">Questions</a><a class="btn sm" href="#top" id="have">I have a code</a></div>
+  </nav>
 
-  <div class="grid">
-    <div class="card"><h3>Finds and ranks</h3><p>Searches job boards and company careers sites, then orders what it finds by how well it fits you, with the reasons.</p></div>
-    <div class="card"><h3>Fills in the forms</h3><p>Opens each application in a browser window you can see, attaches your resume and fills in what it knows.</p></div>
-    <div class="card"><h3>Learns your answers</h3><p>Asks you about anything it doesn't know, once, and remembers it for the next form that asks.</p></div>
-  </div>
-
-  <h2>Have a signup code?</h2>
-  <div class="card">
-    <textarea id="code" placeholder="Paste your code here: STEVE1.…" spellcheck="false" autocomplete="off"></textarea>
-    <div class="row"><button id="check">Check my code</button><span class="muted small">Checked in your browser. Nothing is sent anywhere.</span></div>
-    <div id="msg" class="msg" hidden></div>
-    <div id="get" hidden>
-      <div class="row"><a class="btn" id="download" href="#">Download Steve</a><span class="muted small" id="ver"></span></div>
-      <ol>
-        <li>Unzip the download anywhere, for example your Documents folder.</li>
-        <li>Open the folder and double-click <b>Steve.exe</b>. Windows may say it protected your PC, because the app isn't signed: choose <b>More info</b>, then <b>Run anyway</b>.</li>
-        <li>Steve opens in your browser and asks for your code. Paste the same one. <button class="quiet" id="copy">Copy my code</button></li>
-        <li>Add your resume. Steve reads it and sets most things up for you.</li>
-      </ol>
+  <div class="hero" id="top">
+    <div>
+      <span class="chip">Invite only &middot; Windows &middot; Free</span>
+      <h1>Hi, I'm Steve.<br><span>I'll handle the applications.</span></h1>
+      <p class="lead">I find roles that fit you, rank them, and fill in each application in a browser you can watch. When I'm not sure of an answer, I ask once and remember it.</p>
+      <div class="card code"><input id="code" type="text" placeholder="Paste your signup code" spellcheck="false" autocomplete="off" aria-label="Signup code"><button class="btn primary" id="check">Get Steve <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div id="msg" class="msg" hidden></div>
+      <div class="ticks">
+        <span><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Runs on your own PC</span>
+        <span><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>You approve every application</span>
+        <span><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>No account to create</span>
+      </div>
+    </div>
+    <div class="card shot" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="in">
+        <div class="says"><span class="mark">S</span><p>I found <b>14 new roles</b> overnight. Three look like strong fits, and I need your help with <b>2 questions</b>.</p></div>
+        <div class="card">
+          <div class="row"><span class="logo">N</span><div class="t"><b>Senior Director, Growth</b><span>Northwind Cloud &middot; Remote</span></div><span class="ring" style="--p:94"><b>94</b></span></div>
+          <div class="row"><span class="logo">K</span><div class="t"><b>Director of Product, PLG</b><span>Kestrel Security &middot; Remote</span></div><span class="ring" style="--p:88"><b>88</b></span></div>
+          <div class="row"><span class="logo">H</span><div class="t"><b>Head of Growth Product</b><span>Harbor &middot; San Francisco</span></div><span class="ring" style="--p:81"><b>81</b></span></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <h2>What you should know first</h2>
-  <div class="card">
-    <ul>
-      <li><b>It runs on your computer, not ours.</b> Your resume, answers and sign-ins stay in a folder next to the app. We never receive them.</li>
-      <li><b>You stay in charge.</b> Steve stops for your review before sending an application unless you switch that off.</li>
-      <li><b>It won't pretend to be you where a site asks for a person.</b> Passwords, CAPTCHAs, "checking you're human" pages and codes emailed to you are yours to do. Steve waits.</li>
-      <li><b>If an employer asks whether you used AI or automation, answer truthfully.</b></li>
-      <li><b>It is early.</b> It works on Greenhouse, Lever and Ashby application forms. Expect to help it on your first few applications.</li>
-      <li><b>You need</b> Windows 10 or 11, and Chrome or Edge.</li>
-    </ul>
+  <div class="card get" id="get" hidden>
+    <h2>You're in. Here's how to start.</h2>
+    <div class="dl"><a class="btn primary" id="download" href="#">Download Steve</a><span class="muted" id="ver"></span></div>
+    <ol>
+      <li>Unzip the download anywhere, for example your Documents folder.</li>
+      <li>Open the folder and double-click <b>Steve.exe</b>. Windows may say it protected your PC, because the app isn't signed: choose <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Steve opens in your browser and asks for your code. Paste the same one. <button class="btn sm" id="copy">Copy my code</button></li>
+      <li>Add your resume. Steve reads it and sets most things up for you.</li>
+    </ol>
   </div>
 
-  <footer>Steve is a personal project shared with friends. It isn't affiliated with any job board or employer.</footer>
-</main>
+  <div class="sec" id="how">
+    <h2>Three steps, then I get to work</h2>
+    <p class="sub">Setup is four short screens. Most of it is me reading your resume.</p>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h3>Drop in your resume</h3><p>I read it and fill in your details, work history and education, so you don't retype them.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Tell me what fits</h3><p>Titles, pay floor, where you'll work. I search job boards and company careers sites, then rank what I find against it.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Review and send</h3><p>I fill in the form on the company's own careers site. You look it over and press send.</p></div>
+    </div>
+  </div>
+
+  <div class="sec" id="wont"><div class="two">
+    <div><h2>What I won't do</h2><p class="sub">Applying for jobs is personal. These are the lines I stay behind.</p></div>
+    <div class="wont">
+      <div><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p><b>I never type your passwords</b><span>You sign in yourself. I wait, then carry on.</span></p></div>
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p><b>I don't get past "are you human" checks</b><span>CAPTCHAs and codes emailed to you are yours to do.</span></p></div>
+      <div><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.800 9.500a2.300 2.300 0 1 1 3.400 2c-.7.400-1.200.900-1.200 1.700"/><path d="M12 17h.01"/></svg><p><b>I don't guess</b><span>A question I can't answer goes to your inbox. Answer it once and I'll know it next time.</span></p></div>
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><p><b>I don't send without you</b><span>Every application stops for your review unless you switch that off.</span></p></div>
+      <div><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><p><b>Your details stay on your computer</b><span>Your resume, answers and sign-ins live in a folder next to the app. Nobody else receives them.</span></p></div>
+    </div>
+  </div></div>
+
+  <div class="sec faq" id="faq">
+    <h2 style="margin-bottom:14px">Questions</h2>
+    <details open><summary>Is it really free?</summary><p>Yes. Steve runs on your computer, so there's nothing to host and nothing to charge for.</p></details>
+    <details><summary>What do I need?</summary><p>Windows 10 or 11, Chrome or Edge, and a signup code from whoever invited you.</p></details>
+    <details><summary>Which applications can Steve fill in?</summary><p>It's early. Steve works on Greenhouse, Lever and Ashby application forms. Expect to help on your first few applications; Steve learns from what you fill in.</p></details>
+    <details><summary>Does Steve apply through LinkedIn?</summary><p>No. Steve applies on each company's own careers site.</p></details>
+    <details><summary>An employer asks whether I used AI or automation. What do I say?</summary><p>Answer truthfully.</p></details>
+    <details><summary>Windows says it "protected my PC"</summary><p>That appears because the app isn't signed. Choose More info, then Run anyway.</p></details>
+  </div>
+
+  <footer><div class="brand" style="font-size:15px"><span class="mark" style="width:22px;height:22px;font-size:13px;border-radius:7px">S</span>Steve</div>
+    <span>A personal project shared with friends. Not affiliated with any job board or employer.</span></footer>
+</div>
 <script>
 const PUBLIC_KEY = "5fa140b99c5881c90e2c151fb25ccbce151b3462a9793321bc272450f3e8b622";
 const $ = id => document.getElementById(id);
@@ -104,7 +208,9 @@ async function readCode(code) {
   return { label, checked: good === true };
 }
 $('check').onclick = async () => {
-  const code = $('code').value, r = await readCode(code), msg = $('msg');
+  const code = $('code').value, msg = $('msg');
+  if (!code.trim()) { msg.hidden = false; msg.className = 'msg bad'; msg.textContent = 'Paste your signup code first.'; return $('code').focus(); }
+  const r = await readCode(code);
   msg.hidden = false;
   if (r.why) { msg.className = 'msg bad'; msg.textContent = r.why; $('get').hidden = true; return; }
   msg.className = 'msg ok';
@@ -113,7 +219,10 @@ $('check').onclick = async () => {
   $('download').href = status.download || '#';
   $('ver').textContent = status.version ? 'Version ' + status.version + (status.size ? ' · ' + status.size : '') : '';
   $('get').hidden = false;
+  $('get').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
+$('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('check').click(); });
+$('have').onclick = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); $('code').focus(); };
 $('copy').onclick = async () => { await navigator.clipboard.writeText($('code').value.replace(/\s+/g, '')); $('copy').textContent = 'Copied'; };
 const fromLink = decodeURIComponent((location.hash.match(/code=([^&]+)/) || [])[1] || '');
 if (fromLink) { $('code').value = fromLink; setTimeout(() => $('check').click(), 400); }
