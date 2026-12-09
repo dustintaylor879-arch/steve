@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steve</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23116a52'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Steve is a job-application assistant that runs on your own computer. Invite only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,7 +190,10 @@ const $ = id => document.getElementById(id);
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
 const hex = s => Uint8Array.from(s.match(/../g).map(b => parseInt(b, 16)));
 let status = {};
-fetch('status.json?t=' + Date.now()).then(r => r.json()).then(s => { status = s || {}; }).catch(() => {});
+// the code check waits for this (up to 8 seconds), so a slow connection can't leave the Download button dead
+const statusReady = Promise.race([
+  fetch('status.json?t=' + Date.now()).then(r => r.json()).then(s => { status = s || {}; }).catch(() => {}),
+  new Promise(done => setTimeout(done, 8000))]);
 
 async function readCode(code) {
   const parts = code.replace(/\s+/g, '').split('.');
@@ -210,13 +214,17 @@ async function readCode(code) {
 $('check').onclick = async () => {
   const code = $('code').value, msg = $('msg');
   if (!code.trim()) { msg.hidden = false; msg.className = 'msg bad'; msg.textContent = 'Paste your signup code first.'; return $('code').focus(); }
+  $('check').disabled = true;
+  await statusReady;
+  $('check').disabled = false;
   const r = await readCode(code);
   msg.hidden = false;
   if (r.why) { msg.className = 'msg bad'; msg.textContent = r.why; $('get').hidden = true; return; }
   msg.className = 'msg ok';
   msg.textContent = r.checked ? `Welcome${r.label ? ', ' + r.label : ''}. Your code is good.`
     : "Your browser couldn't check the code here, but Steve will when you start it.";
-  $('download').href = status.download || '#';
+  if (!status.download) { msg.className = 'msg bad'; msg.textContent = "Your code is good, but this page couldn't load the download details. Check your connection and reload the page."; $('get').hidden = true; return; }
+  $('download').href = status.download;
   $('ver').textContent = status.version ? 'Version ' + status.version + (status.size ? ' · ' + status.size : '') : '';
   $('get').hidden = false;
   $('get').scrollIntoView({ behavior: 'smooth', block: 'center' });
