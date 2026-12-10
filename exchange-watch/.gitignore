@@ -1,0 +1,6 @@
+config.json
+state.json
+run.lock
+browser-profile/
+debug/
+__pycache__/
