@@ -37,6 +37,8 @@ STATE_PATH = HERE / "state.json"
 PROFILE_DIR = HERE / "browser-profile"
 DEBUG_DIR = HERE / "debug"
 LOCK_PATH = HERE / "run.lock"
+LOG_PATH = HERE / "watch.log"
+SCAN_LOG_PATH = HERE / "store-scan.log"
 
 AAFES_WWW = "https://www.shopmyexchange.com"
 AAFES_API = "https://service.shopmyexchange.com/frontastic"
@@ -95,6 +97,22 @@ def log(msg):
         print(line, flush=True)
     except UnicodeEncodeError:
         print(line.encode("ascii", "replace").decode(), flush=True)
+    except (OSError, AttributeError):
+        pass  # no console (started with pyw.exe)
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+def scan_log(line, reset=False):
+    """store-scan.log lists every store looked at in the latest check."""
+    try:
+        with open(SCAN_LOG_PATH, "w" if reset else "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
 
 
 def deep_merge(base, extra):
@@ -400,6 +418,7 @@ class Aafes:
                     if isinstance(sname, dict):
                         sname = next(iter(sname.values()), "store")
                     skey = s.get("key") or s.get("channelId") or s.get("id") or ""
+                    scan_log("AAFES | %s | %s | in stock: %s | qty: %d" % (prod["id"], sname, truthy(s.get("isOnStock")), qty))
                     if truthy(s.get("isOnStock")) and qty > 0:
                         hits.append(Hit("aafes", prod["id"], prod["name"], prod["url"], "Pickup at %s" % sname,
                                         "%d available" % qty, sku=prod["sku"], store_id=skey))
@@ -628,12 +647,17 @@ class Nex:
                 if options is None:
                     switched = False
                     break
-                add(self._hits_from(prod, options, store=store))
+                found = self._hits_from(prod, options, store=store)
+                scan_log("NEX | %s | %s (%s, %s) | offers pickup: %s | in stock here: %s" % (
+                    prod["id"], store["name"], store.get("city", ""), store.get("state", ""),
+                    truthy(options.get("storeHasBOPIS")), "YES" if found else "no"))
+                add(found)
             if switched:
                 checked += 1
                 failures = 0
             else:
                 failures += 1
+                scan_log("NEX | %s (%s) | COULD NOT CHECK" % (store["name"], store.get("state", "")))
                 if checked == 0 and failures >= 3:
                     problem = "NEX store switching is not working (%s)" % (r.get("why") or r.get("text") or r.get("status"))
                     save_debug("nex-store-switch.json", r)
@@ -676,6 +700,7 @@ class Nex:
 def run_check(context, cfg, state, send_alerts=True):
     matcher = Matcher(cfg)
     all_hits = []
+    scan_log("Store scan started %s" % datetime.now().strftime("%Y-%m-%d %H:%M:%S"), reset=True)
     pages = context.pages
     page = pages[0] if pages else context.new_page()
 
@@ -838,10 +863,18 @@ def main():
     ap.add_argument("--once", action="store_true", help="run one check and exit (for Task Scheduler / cron)")
     ap.add_argument("--test-notify", action="store_true", help="send a test alert and exit")
     ap.add_argument("--dry-run", action="store_true", help="check and print, but send no alerts and touch no cart")
+    ap.add_argument("--verify", action="store_true",
+                    help="one dry run with the laptop/desktop filters off, so there are products to scan "
+                         "and you can see every store being checked in store-scan.log")
     ap.add_argument("--interval", type=float, help="minutes between checks (default: from config, 15)")
     args = ap.parse_args()
 
     cfg = load_config()
+    if args.verify:
+        cfg["exclude_regex"] = cfg["exclude_categories_regex"] = ""
+        cfg["min_price"] = 0
+        args.once = args.dry_run = True
+        log("VERIFY RUN: filters off, no alerts, no cart. Any '5090' product (laptops too) is scanned.")
     if args.test_notify:
         sent = notify(cfg, "Exchange watch test", "If you can read this, alerts are working.", AAFES_WWW, urgent=True)
         print("Delivered on %d channel(s)." % sent)

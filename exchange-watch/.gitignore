@@ -4,3 +4,5 @@ run.lock
 browser-profile/
 debug/
 __pycache__/
+watch.log
+store-scan.log
