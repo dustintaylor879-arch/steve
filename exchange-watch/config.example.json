@@ -1,0 +1,27 @@
+{
+  "sites": ["aafes", "nex"],
+  "search_terms": ["rtx 5090"],
+  "include_regex": "\\b5090\\b",
+  "exclude_regex": "laptop|notebook|desktop|tower|workstation|gaming pc|all-in-one|water ?block|backplate|cable|bracket",
+  "exclude_categories_regex": "Desktops|Laptops",
+  "min_price": 1000,
+
+  "aafes_extra_product_ids": [],
+  "nex_extra_product_urls": [],
+
+  "nex_store_scope": "all",
+  "nex_home_store_id": "",
+
+  "add_to_cart": true,
+  "interval_minutes": 15,
+  "realert_minutes": 60,
+  "headless": false,
+  "browser_channel": "chrome",
+
+  "notify": {
+    "ntfy": {"enabled": true, "server": "https://ntfy.sh", "topic": "CHANGE-ME-to-a-long-random-name"},
+    "pushover": {"enabled": false, "app_token": "", "user_key": ""},
+    "twilio_sms": {"enabled": false, "account_sid": "", "auth_token": "", "from_number": "+1...", "to_number": "+1..."},
+    "email": {"enabled": false, "smtp_host": "smtp.gmail.com", "smtp_port": 587, "username": "", "password": "", "from_addr": "", "to_addrs": []}
+  }
+}
